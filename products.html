@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lesotho Hub - Products</title>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header>
+<div class="container header-content">
+<div class="logo">
+                Lesotho<span>Hub</span>
+</div>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="business.html">Businesses</a></li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="contact.html">Contact Us</a></li>
+<li><a href="tips.html">Tips</a></li>
+<li><a class="active" href="products.html">Products</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<section class="products-page">
+<div class="container">
+<h1 class="section-title">Our Products</h1>
+<div class="product-grid">
+<div class="product-card"><a class="lightbox" href="products/product_1.jpg"><img alt="product_1.jpg" src="products/product_1.jpg"/></a></div>
+<div class="product-card"><a class="lightbox" href="products/product_2.jpg"><img alt="product_2.jpg" src="products/product_2.jpg"/></a></div>
+<div class="product-card"><a class="lightbox" href="products/product_3.webp"><img alt="product_3.webp" src="products/product_3.webp"/></a></div>
+<div class="product-card"><a class="lightbox" href="products/product_4.jpg"><img alt="product_4.jpg" src="products/product_4.jpg"/></a></div>
+<div class="product-card"><a class="lightbox" href="products/product_5.png"><img alt="product_5.png" src="products/product_5.png"/></a></div>
+<div class="product-card"><a class="lightbox" href="products/product_6.jpg"><img alt="product_6.jpg" src="products/product_6.jpg"/></a></div>
+<div class="product-card"><a class="lightbox" href="products/product_7.jpg"><img alt="product_7.jpg" src="products/product_7.jpg"/></a></div>
+<div class="product-card"><a class="lightbox" href="products/product_8.jpg"><img alt="product_8.jpg" src="products/product_8.jpg"/></a></div>
+<div class="product-card"><a class="lightbox" href="products/product_9.jpg"><img alt="product_9.jpg" src="products/product_9.jpg"/></a></div>
+</div>
+</div>
+</section>
+
+<!-- Lightbox Script -->
+<style>
+.lightbox-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+.lightbox-overlay img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+.lightbox-overlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+</style>
+<div class="lightbox-overlay" id="lightbox-overlay">
+<img alt="" src=""/>
+</div>
+<script>
+document.querySelectorAll('a.lightbox').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const overlay = document.getElementById('lightbox-overlay');
+        const img = overlay.querySelector('img');
+        img.src = this.href;
+        overlay.classList.add('active');
+    });
+});
+document.getElementById('lightbox-overlay').addEventListener('click', function() {
+    this.classList.remove('active');
+});
+</script>
+</body>
+</html>
